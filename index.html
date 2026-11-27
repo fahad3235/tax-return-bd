@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Return BD — Bangladesh Income Tax Return Filing Companion</title>
+<meta name="description" content="Offline bilingual EN/বাংলা Bangladesh income tax return filing companion for Assessment Year 2026–27: tax estimate, filing windows, checklist, challan log, e-Return guide.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div>
+      <h1 data-i18n="title">Tax Return BD</h1>
+      <p class="tagline" data-i18n="tagline">Bangladesh income tax return filing companion — Assessment Year 2026–27</p>
+    </div>
+    <button id="lang-btn" class="btn btn-outline" type="button">বাংলা</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="dashboard" aria-label="Summary">
+    <div class="stat">
+      <span class="stat-value" id="stat-days">—</span>
+      <span class="stat-label" data-i18n="days_left_label">days left to file with no extra tax</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-window">—</span>
+      <span class="stat-label" data-i18n="window_now">Current window</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-checklist">—</span>
+      <span class="stat-label" data-i18n="checklist_done">checklist done</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-challan">—</span>
+      <span class="stat-label" data-i18n="challan_total">challan total</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab-btn active" data-tab="estimate" role="tab" aria-selected="true" data-i18n="tab_estimate">Estimate</button>
+    <button class="tab-btn" data-tab="deadlines" role="tab" aria-selected="false" data-i18n="tab_deadlines">Deadlines</button>
+    <button class="tab-btn" data-tab="checklist" role="tab" aria-selected="false" data-i18n="tab_checklist">Checklist</button>
+    <button class="tab-btn" data-tab="challans" role="tab" aria-selected="false" data-i18n="tab_challans">Challans</button>
+    <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false" data-i18n="tab_guide">e-Return Guide</button>
+  </nav>
+
+  <section class="tab-panel active" id="panel-estimate" role="tabpanel">
+    <h2 data-i18n="est_heading">Tax estimate (AY 2026–27)</h2>
+    <p class="note" data-i18n="est_note">Estimate only for planning. The e-Return portal computes the official figure — verify there before you file.</p>
+    <form id="est-form" onsubmit="return false;">
+      <div class="field">
+        <label for="in-income" data-i18n="income_label">Total taxable income (৳) — income year 1 Jul 2025 – 30 Jun 2026</label>
+        <input id="in-income" type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="e.g. 1200000">
+        <p class="err" id="err-income"></p>
+      </div>
+      <div class="field">
+        <label for="in-category" data-i18n="category_label">Taxpayer category</label>
+        <select id="in-category"></select>
+      </div>
+      <div class="field">
+        <label for="in-investment" data-i18n="investment_label">Allowable investment for rebate (৳) — DPS, FDR, sanchayapatra, life insurance premium, etc.</label>
+        <input id="in-investment" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="e.g. 150000">
+        <p class="err" id="err-investment"></p>
+      </div>
+      <div class="field">
+        <label for="in-taxpayer" data-i18n="taxpayer_label">Taxpayer type (minimum tax)</label>
+        <select id="in-taxpayer"></select>
+      </div>
+      <div class="field">
+        <label for="in-filing-date" data-i18n="filing_date_label">Planned filing date</label>
+        <input id="in-filing-date" type="date" min="2026-07-01" max="2027-12-31">
+        <p class="err" id="err-filing-date"></p>
+      </div>
+      <div class="field">
+        <label for="in-paid" data-i18n="paid_label">Tax already paid (৳) — advance tax + tax deducted at source</label>
+        <input id="in-paid" type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="e.g. 20000">
+        <p class="err" id="err-paid"></p>
+        <button id="use-challan-btn" class="btn btn-link" type="button" data-i18n="use_challan_total">Use challan total</button>
+      </div>
+      <button id="calc-btn" class="btn btn-primary" type="button" data-i18n="calc_btn">Calculate estimate</button>
+    </form>
+    <div id="est-result" class="result" aria-live="polite"></div>
+    <h3 data-i18n="rules_heading">Tax rules used (AY 2026–27)</h3>
+    <p class="fine" data-i18n="rules_note">Slabs apply to income above the tax-free threshold. Minimum tax applies only when income is above ৳0.</p>
+    <table class="res-table">
+      <tr><th>General</th><td class="num">৳375,000</td></tr>
+      <tr><th>Woman / 65+</th><td class="num">৳425,000</td></tr>
+      <tr><th>Third gender / disability</th><td class="num">৳500,000</td></tr>
+      <tr><th>Freedom fighter</th><td class="num">৳525,000</td></tr>
+      <tr><th>Next ৳300,000</th><td class="num">10%</td></tr>
+      <tr><th>Next ৳400,000</th><td class="num">15%</td></tr>
+      <tr><th>Next ৳500,000</th><td class="num">20%</td></tr>
+      <tr><th>Next ৳2,000,000</th><td class="num">25%</td></tr>
+      <tr><th>Remainder</th><td class="num">30%</td></tr>
+    </table>
+  </section>
+
+  <section class="tab-panel" id="panel-deadlines" role="tabpanel">
+    <h2 data-i18n="dl_heading">Filing windows — AY 2026–27 (individuals)</h2>
+    <p class="note" data-i18n="dl_intro">The Finance Act 2026 replaced the single 30 November Tax Day with four filing windows. The date you file changes what you pay. There is no extension this year — the windows are fixed in law.</p>
+    <div id="dl-table-wrap"></div>
+    <p class="fine" id="dl-note"></p>
+  </section>
+
+  <section class="tab-panel" id="panel-checklist" role="tabpanel">
+    <h2 data-i18n="cl_heading">Return filing checklist</h2>
+    <div class="progress-wrap">
+      <div class="progress-bar-outer"><div id="cl-progress-bar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"></div></div>
+      <span id="cl-progress-text"></span>
+    </div>
+    <div id="cl-list"></div>
+    <button id="cl-reset-btn" class="btn btn-outline" type="button" data-i18n="cl_reset">Reset checklist</button>
+  </section>
+
+  <section class="tab-panel" id="panel-challans" role="tabpanel">
+    <h2 data-i18n="ch_heading">Challan / tax payment log</h2>
+    <form id="ch-form" onsubmit="return false;">
+      <div class="field">
+        <label for="ch-no" data-i18n="ch_no_label">Challan no.</label>
+        <input id="ch-no" type="text" maxlength="30" placeholder="e.g. CH-2026-114">
+        <p class="err" id="err-ch-no"></p>
+      </div>
+      <div class="field">
+        <label for="ch-date" data-i18n="ch_date_label">Payment date</label>
+        <input id="ch-date" type="date" min="2026-07-01">
+        <p class="err" id="err-ch-date"></p>
+      </div>
+      <div class="field">
+        <label for="ch-amount" data-i18n="ch_amount_label">Amount (৳)</label>
+        <input id="ch-amount" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="e.g. 5000">
+        <p class="err" id="err-ch-amount"></p>
+      </div>
+      <div class="field">
+        <label for="ch-bank" data-i18n="ch_bank_label">Bank</label>
+        <select id="ch-bank"></select>
+        <p class="err" id="err-ch-bank"></p>
+      </div>
+      <div class="field">
+        <label for="ch-type" data-i18n="ch_type_label">Type</label>
+        <select id="ch-type"></select>
+      </div>
+      <button id="ch-add-btn" class="btn btn-primary" type="button" data-i18n="ch_add_btn">Add payment</button>
+    </form>
+    <p class="total-line" id="ch-total"></p>
+    <div id="ch-list"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-guide" role="tabpanel">
+    <h2 data-i18n="g_heading">How to file on the e-Return portal</h2>
+    <p class="note" data-i18n="g_intro">Online filing is mandatory for most individual taxpayers (NBR special order, from 4 Aug 2025). Senior citizens aged 65+ are exempt from mandatory online filing. File at the official portal only:</p>
+    <p><span data-i18n="g_portal">Official e-Return portal</span>: <a href="https://etaxnbr.gov.bd" target="_blank" rel="noopener">etaxnbr.gov.bd</a></p>
+    <p><span data-i18n="g_hotline">NBR e-Return hotline (office hours, working days)</span>: 09643-717171</p>
+    <ol id="g-steps" class="guide-steps"></ol>
+    <p class="fine" data-i18n="g_note">Supporting documents do not need to be uploaded with the online return (NBR e-Return FAQ). Keep them ready in case of an audit.</p>
+  </section>
+
+  <section class="data-tools">
+    <button id="export-btn" class="btn btn-outline" type="button" data-i18n="export_btn">Export JSON</button>
+    <button id="import-btn" class="btn btn-outline" type="button" data-i18n="import_btn">Import JSON</button>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+    <button id="erase-btn" class="btn btn-danger" type="button" data-i18n="erase_btn">Erase all data</button>
+  </section>
+
+  <footer>
+    <p class="fine" data-i18n="footer">Offline tool. No data leaves your device. Figures per Finance Ordinance 2025 (TBS News, Jun 2025) and Finance Act 2026 windows. Estimate only — not tax advice. Verify on etaxnbr.gov.bd.</p>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/tax.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
